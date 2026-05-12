@@ -1,0 +1,19 @@
+[package]
+name = "paynowqr"
+version = "0.1.0"
+edition = "2021"
+description = "EMVCo PayNow QR payload generator as a Typst WASM plugin"
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+wasm-minimal-protocol = "0.1.0"
+
+[profile.release]
+opt-level = "z"
+lto = true
+strip = true
+panic = "abort"
+codegen-units = 1
